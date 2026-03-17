@@ -1,0 +1,75 @@
+[
+    {
+        "id":1,
+        "name" : "Story Book",
+        "title" : "A book fulled with stories",
+        "price" : 0,
+        "category" : "Free",
+        "image" : "../src/assets/free-books.jpeg",
+        "description" : "A story book is a collection of stories, often illustrated, that is designed to entertain and educate children. Story books can be fiction or non-fiction and can cover a wide range of topics, including fairy tales, fables, myths, legends, and more. They are typically written in simple language and feature colorful illustrations to capture the attention of young readers."
+    },
+    {
+        "id":2,
+        "name" : "Science Book",
+        "title" : "The Science Book",
+        "price" : 10,
+        "category" : "Science",
+        "image" : "../src/assets/free-books.jpeg",
+        "description" : "A science book is a type of educational book that provides information about various scientific concepts, theories, and discoveries. Science books can cover a wide range of topics, including physics, chemistry, biology, astronomy, and more. They are often written in a way that is accessible to readers of all ages and may include illustrations, diagrams, and experiments to help explain complex scientific ideas."
+    },
+    {
+        "id":3,
+        "name" : "History Book",
+        "title" : "The Hidden History of India",
+        "price" : 20,
+        "category" : "History",
+        "image" : "../src/assets/free-books.jpeg",
+        "description" : "A history book is a type of educational book that provides information about past events, people, and cultures. History books can cover a wide range of topics, including ancient civilizations, world wars, political movements, and more. They are often written in a way that is accessible to readers of all ages and may include illustrations, maps, and timelines to help explain historical events and concepts."
+    },
+    {
+        "id":4,
+        "name" : "Space Technology Book",
+        "title" : "The Space Technology Book",
+        "price" : 20,
+        "category" : "Science",
+        "image" : "../src/assets/free-books.jpeg",
+        "description" : "A space technology book is a type of educational book that provides information about the various technologies used in space exploration and research. Space technology books can cover a wide range of topics, including spacecraft design, propulsion systems, satellite technology, and more. They are often written in a way that is accessible to readers of all ages and may include illustrations, diagrams, and explanations of complex scientific concepts related to space technology."
+    },
+    {
+        "id":4,
+        "name" : "Crime Stories Book",
+        "title" : "A book fulled with crime stories",
+        "price" : 0,
+        "category" : "Free",
+        "image" : "../src/assets/free-books.jpeg",
+        "description" : "A crime stories book is a type of fiction book that contains a collection of stories centered around crime, mystery, and suspense. These books often feature detectives, criminals, and victims as central characters and may include elements of thriller, horror, or psychological drama. Crime stories books can be written in various styles and may be aimed at different age groups, from young adult to adult readers."
+    },
+    {
+        "id":5,
+        "name" : "Mathematics Book",
+        "title" : "The Mathematics Book",
+        "price" : 15,
+        "category" : "Science",
+        "image" : "../src/assets/free-books.jpeg",
+        "description" : "A mathematics book is a type of educational book that provides information about various mathematical concepts, theories, and applications. Mathematics books can cover a wide range of topics, including algebra, geometry, calculus, statistics, and more. They are often written in a way that is accessible to readers of all ages and may include examples, exercises, and explanations to help readers understand and apply mathematical principles."
+    },
+    {
+        "id":6,
+        "name": "Gym Guide",
+        "title": "A guide that can train you to be fit",
+        "price": 0,
+        "category": "Free",
+        "image" : "../src/assets/free-books.jpeg",
+        "description": "A gym guide is a type of educational book that provides information about various exercises, workout routines, and fitness tips for individuals who want to improve their physical health and fitness. Gym guides can cover a wide range of topics, including strength training, cardio workouts, nutrition advice, and more. They are often written in a way that is accessible to readers of all fitness levels and may include illustrations, diagrams, and explanations to help readers understand and perform exercises correctly."
+    },
+    {
+        "id":7,
+        "name": "Cooking Book",
+        "title": "A book that can teach you how to cook",
+        "price": 0,
+        "category": "Free",
+        "image" : "../src/assets/free-books.jpeg",
+        "description": "A cooking book is a type of educational book that provides information about various recipes, cooking techniques, and culinary tips for individuals who want to improve their cooking skills and create delicious meals. Cooking books can cover a wide range of cuisines, dietary preferences, and skill levels. They are often written in a way that is accessible to readers of all cooking abilities and may include step-by-step instructions, ingredient lists, and photographs to help readers prepare and cook meals successfully."
+    }
+    
+]

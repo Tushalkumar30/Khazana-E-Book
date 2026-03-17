@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+@plugin "daisyui" 
+{
+  themes: light --default, dark --prefersdark;
+}
+@import "tailwindcss";
+
+body{
+  font-family: "Google Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 20;
+  font-style: normal;
+}
+
+[data-theme="light"] .slick-prev,
+[data-theme="light"] .slick-next {
+  background-color: black;
+  hover{
+    background-color: rgb(66, 66, 66);
+  }
+}
+
+[data-theme="dark"] .slick-prev,
+[data-theme="dark"] .slick-next {
+  background-color: white;
+}
