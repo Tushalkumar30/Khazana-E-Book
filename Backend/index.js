@@ -1,26 +1,42 @@
-const cors = require('cors')
-const express = require('express')
-const env = require('dotenv').config()
-const app = express()
-app.use(cors());
-app.use(express.json())
-const bookRoute = require('./Routes/BookRoute')
-const userRoute = require('./Routes/UserRoute')
+// 1. THIS MUST BE LINE 1 - Before ANY other imports
+require('dotenv').config(); 
+
+const express = require('express');
 const mongoose = require('mongoose');
-const PORT = process.env.PORT || 3001
-const MONGO_URI = process.env.MONGO_URI
+const cors = require('cors');
 
-try {
-    mongoose.connect(MONGO_URI)
-    console.log('Connected to MongoDB')
-    
-} catch (error) {
-    console.error('Error connecting to MongoDB:')
-}
+// 2. Initialize App
+const app = express();
 
+// 3. Middleware
+// Cleaned up CORS: Use one or the other. This covers your React app.
+app.use(cors({ 
+    origin: "http://localhost:8001", // Use 5173 for Vite or 3000 for CRA
+    credentials: true 
+}));
+app.use(express.json());
+
+// 4. Import Routes (MUST happen after dotenv.config())
+const bookRoute = require('./Routes/BookRoute');
+const userRoute = require('./Routes/UserRoute');
+const paymentRoute = require("./Routes/PaymentRoutes");
+
+// 5. Database Connection
+// mongoose.connect is asynchronous; use the promise version for better error handling
+const MONGO_URI = process.env.MONGO_URI;
+mongoose.connect(MONGO_URI)
+    .then(() => console.log('Connected to MongoDB'))
+    .catch((err) => {console.error('MongoDB Connection Error:', err)
+    process.exit(1)}
+  )
+  
+// 6. Define Routes
 app.use("/book", bookRoute);
 app.use("/user", userRoute);
+app.use("/api/payment", paymentRoute); // It's better to keep this under /api/payment
 
+// 7. Start Server
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`)
-})
+    console.log(`Server is running on port ${PORT}`);
+});
