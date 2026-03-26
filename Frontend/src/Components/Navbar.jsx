@@ -26,7 +26,7 @@ const Navbar = () => {
             <li><Link to='/'>Home</Link></li>
             <li><Link to='/course'>Course</Link></li>
             <li><Link to='/contact'>Contact</Link></li>
-            <li><Link to='/about'>About</Link></li>
+            <li className='font-semibold font-style: italic' ><Link to='/solver'>Solver AI</Link></li>
         </>
     )
     return (

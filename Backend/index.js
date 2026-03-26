@@ -20,7 +20,7 @@ app.use(express.json());
 const bookRoute = require('./Routes/BookRoute');
 const userRoute = require('./Routes/UserRoute');
 const paymentRoute = require("./Routes/PaymentRoutes");
-
+const solverRoute = require("./Routes/Solver");
 // 5. Database Connection
 // mongoose.connect is asynchronous; use the promise version for better error handling
 const MONGO_URI = process.env.MONGO_URI;
@@ -34,6 +34,7 @@ mongoose.connect(MONGO_URI)
 app.use("/book", bookRoute);
 app.use("/user", userRoute);
 app.use("/api/payment", paymentRoute); // It's better to keep this under /api/payment
+app.use("/api/ai", solverRoute ); // Keep AI routes under /api/ai for clarity
 
 // 7. Start Server
 const PORT = process.env.PORT || 3001;
