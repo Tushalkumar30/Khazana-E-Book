@@ -21,6 +21,10 @@ const userRoute = require("./Routes/UserRoute");
 const paymentRoute = require("./Routes/PaymentRoutes");
 const solverRoute = require("./Routes/Solver");
 const entitlementRoute = require("./Routes/EntitlementRoutes");
+const Order = require("./Models/OrderModels");
+const Payment = require("./Models/PaymentModels");
+const Entitlement = require("./Models/EntitlementModels");
+const WebhookEvent = require("./Models/WebhookEventModels");
 
 app.use("/book", bookRoute);
 app.use("/user", userRoute);
@@ -34,7 +38,8 @@ const PORT = process.env.PORT || 3001;
 async function start() {
   if (!process.env.MONGO_URI) throw new Error("MONGO_URI is required");
   await mongoose.connect(process.env.MONGO_URI);
-  console.log("Connected to MongoDB");
+  await Promise.all([Order.init(), Payment.init(), Entitlement.init(), WebhookEvent.init()]);
+  console.log("Connected to MongoDB; payment indexes are ready");
   app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
 }
 if (require.main === module) {
