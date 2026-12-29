@@ -30,8 +30,7 @@ const Login = () => {
                     // alert('Welcome back!');
 
                     toast.success('Welcome back! ' + res.data.user.fullname);
-                    setAuthUser(res.data.user);
-                    localStorage.setItem("user", JSON.stringify(res.data.user));
+                    setAuthUser({ ...res.data.user, token: res.data.token });
                     navigate("/")
                 }
                 
