@@ -20,11 +20,13 @@ const bookRoute = require("./Routes/BookRoute");
 const userRoute = require("./Routes/UserRoute");
 const paymentRoute = require("./Routes/PaymentRoutes");
 const solverRoute = require("./Routes/Solver");
+const entitlementRoute = require("./Routes/EntitlementRoutes");
 
 app.use("/book", bookRoute);
 app.use("/user", userRoute);
 app.use("/api/payment", paymentRoute);
 app.use("/api/ai", solverRoute);
+app.use("/api/entitlements", entitlementRoute);
 
 app.get("/health", (req, res) => res.status(200).json({ status: "ok" }));
 
