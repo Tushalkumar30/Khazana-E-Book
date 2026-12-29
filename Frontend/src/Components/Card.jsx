@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useAuth } from "../Context/AuthProvider";
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:6001";
+
 function Card({ book }) {
   const [authUser] = useAuth();
   const [paying, setPaying] = useState(false);
@@ -22,15 +24,36 @@ function Card({ book }) {
     }
     if (paying) return;
     setPaying(true);
+    const storageKey = `khazana:idempotency:${book._id}`;
     try {
       const loaded = await loadRazorpayScript();
       if (!loaded) throw new Error("Could not load Razorpay checkout.");
-      const idempotencyKey = window.crypto.randomUUID();
-      const { data: order } = await axios.post("http://localhost:6001/api/payment/orders", {
-        bookId: book._id,
-      }, {
-        headers: { Authorization: `Bearer ${authUser.token}`, "Idempotency-Key": idempotencyKey },
-      });
+
+      let order;
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        let idempotencyKey = sessionStorage.getItem(storageKey);
+        if (!idempotencyKey) {
+          idempotencyKey = window.crypto.randomUUID();
+          sessionStorage.setItem(storageKey, idempotencyKey);
+        }
+        try {
+          const response = await axios.post(`${API_BASE_URL}/api/payment/orders`, { bookId: book._id }, {
+            headers: { Authorization: `Bearer ${authUser.token}`, "Idempotency-Key": idempotencyKey },
+          });
+          order = response.data;
+          break;
+        } catch (error) {
+          if (error.response?.status === 409 && attempt === 0) {
+            sessionStorage.removeItem(storageKey);
+            continue;
+          }
+          throw error;
+        }
+      }
+
+      if (!order?.razorpayOrderId || !order?.keyId) {
+        throw new Error(order?.message || "Order is still being prepared. Retry using the same purchase session.");
+      }
 
       const checkout = new window.Razorpay({
         key: order.keyId,
@@ -43,20 +66,23 @@ function Card({ book }) {
         theme: { color: "#ec4899" },
         handler: async (response) => {
           try {
-            const result = await axios.post("http://localhost:6001/api/payment/verify", response, {
+            const result = await axios.post(`${API_BASE_URL}/api/payment/verify`, response, {
               headers: { Authorization: `Bearer ${authUser.token}` },
             });
+            sessionStorage.removeItem(storageKey);
             alert(result.data.message);
           } catch (error) {
             console.error("Payment verification failed:", error);
-            alert("Payment was submitted but verification is pending. Do not pay again; refresh your purchases or contact support.");
+            alert("Payment was submitted but verification is pending. Do not pay again; retry verification or contact support.");
+          } finally {
+            setPaying(false);
           }
         },
         modal: { ondismiss: () => setPaying(false) },
       });
       checkout.on("payment.failed", (response) => {
         console.error("Payment failed:", response.error);
-        alert(response.error?.description || "Payment failed.");
+        alert(response.error?.description || "Payment failed. You can retry this order.");
         setPaying(false);
       });
       checkout.open();
